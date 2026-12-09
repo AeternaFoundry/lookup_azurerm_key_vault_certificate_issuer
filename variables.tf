@@ -4,11 +4,17 @@ Map of key_vault_certificate_issuer_lookup, attributes below
 Required:
     - key_vault_id
     - name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     key_vault_id = string
     name         = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
